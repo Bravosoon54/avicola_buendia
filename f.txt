@@ -1,0 +1,8 @@
+document.querySelectorAll("[data-required-module]").forEach((btn) => {
+      const requiredModule = btn.getAttribute("data-required-module");
+      const requiredAction = btn.getAttribute("data-required-action") || "crear";
+
+      if (!tienePermiso(requiredModule, requiredAction)) {
+        btn.style.display = "none";
+      }
+    });
